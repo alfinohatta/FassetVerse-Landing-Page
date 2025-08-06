@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 220 10% 10%;
+    --card: 220 20% 100%;
+    --card-foreground: 220 10% 10%;
+    --popover: 220 20% 100%;
+    --popover-foreground: 220 10% 10%;
+    --primary: 10 80% 55%;
+    --primary-foreground: 10 80% 98%;
+    --secondary: 210 30% 95%;
+    --secondary-foreground: 210 20% 20%;
+    --muted: 210 30% 95%;
+    --muted-foreground: 210 20% 45%;
+    --accent: 290 80% 60%;
+    --accent-foreground: 290 80% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 10 80% 55%;
+    --radius: 0.8rem;
+    --chart-1: 10 80% 55%;
+    --chart-2: 290 80% 60%;
+    --chart-3: 190 85% 55%;
+    --chart-4: 45 80% 50%;
+    --chart-5: 250 90% 65%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 0 0% 98%;
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 10 80% 60%;
+    --primary-foreground: 10 80% 98%;
+    --secondary: 210 20% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 20% 20%;
+    --muted-foreground: 210 20% 65%;
+    --accent: 290 80% 65%;
+    --accent-foreground: 290 80% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 25%;
+    --input: 210 20% 25%;
+    --ring: 10 80% 60%;
+    --chart-1: 10 80% 60%;
+    --chart-2: 290 80% 65%;
+    --chart-3: 190 85% 60%;
+    --chart-4: 45 80% 55%;
+    --chart-5: 250 90% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .card-3d {
+    @apply transition-transform duration-500 ease-out will-change-transform;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0)) scale3d(1, 1, 1) translateZ(0px);
+  }
+  .card-3d:hover {
+    transform: perspective(1000px) rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0)) scale3d(1.1, 1.1, 1.1) translateZ(40px);
+    box-shadow: 0 35px 60px -15px rgba(0,0,0,0.3), 
+                0 0 20px rgba(var(--primary-rgb), 0.25), 
+                0 0 35px rgba(var(--accent-rgb), 0.15);
+  }
+}
